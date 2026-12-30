@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5efe1">
+<meta name="description" content="A living vision board for 2027: graduation, two homes, family, health and the freedom to live.">
+<title>2027 — Freedom | A living vision board</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<header class="masthead">
+ <a class="brand" href="./" aria-label="2027 Freedom home"><span class="brand-mark">✳</span><span>THE FREEDOM PROJECT<small>A LIVING VISION BOARD</small></span></a>
+ <span class="edition">PERSONAL EDITION <span>·</span> 2027</span>
+ <button class="icon-button full" id="fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+</header>
+<section class="intro" aria-labelledby="title"><div><p class="eyebrow" id="chapterLabel">A YEAR OF POSSIBILITY</p><h1 id="title"><span>2027</span><em>Freedom.</em></h1></div><p id="chapterIntro" class="intro-note">The freedom to work, to live, to leave, and to come home again.</p></section>
+<section class="board" id="board" aria-label="Vision board" aria-live="off"><p class="loading">Unfolding the vision board…</p></section>
+<section class="player" aria-label="Presentation controls">
+ <div class="player-info"><span class="counter" id="counter">01 / 07</span><span id="chapterName">The vision</span></div>
+ <div class="transport">
+  <button class="icon-button" id="prev" aria-label="Previous chapter" title="Previous chapter (Left arrow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="play-button" id="play" aria-label="Pause slideshow" title="Play or pause (Space)"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5h3v14H8zm6 0h3v14h-3z"/></svg><span id="playText">Pause</span></button>
+  <button class="icon-button" id="next" aria-label="Next chapter" title="Next chapter (Right arrow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button class="icon-button shuffle" id="shuffle" aria-label="Shuffle the composition" title="Shuffle this board (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-4c1-2 2-4 4-4h3m-4-4 4 4-4 4"/></svg><span>Shuffle</span></button>
+ </div>
+ <nav class="dots" id="dots" aria-label="Select chapter"></nav>
+</section>
+<div class="progress" role="progressbar" aria-label="Chapter playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progressFill"></div></div>
+<footer><span>Made with ChatGPT · Handshake AI Skills Studio</span><span>Every visit, a different composition. <span class="key-hint">← → to explore</span></span></footer>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
+</main>
+<noscript><p class="noscript">This living vision board uses JavaScript to load and animate its chapters. Please enable JavaScript.</p></noscript>
+</body></html>

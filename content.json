@@ -1,0 +1,77 @@
+{
+  "year": 2027,
+  "theme": "Freedom",
+  "durationMs": 12500,
+  "chapters": [
+    {
+      "id": "vision", "name": "The vision", "eyebrow": "01 / A YEAR OF POSSIBILITY", "title": "Freedom.", "intro": "The freedom to work, to live, to leave, and to come home again.",
+      "image": "assets/freedom.svg", "alt": "Hand-drawn open window, sky and a paper airplane taking flight", "caption": "A future with room to breathe.", "color": "#d7e8e8",
+      "notes": [
+        {"text": "A life beyond deadlines.", "tag": "TIME", "style": "serif", "color": "cream"},
+        {"text": "Two homes, one heart.", "tag": "BELONGING", "style": "hand", "color": "rose"},
+        {"text": "May 2027", "tag": "A NEW CHAPTER", "style": "bold", "color": "yellow"},
+        {"text": "Less survival. More living.", "tag": "MY INTENTION", "style": "serif", "color": "sage"}
+      ]
+    },
+    {
+      "id": "graduation", "name": "Graduation", "eyebrow": "02 / THE END OF ONE JOURNEY", "title": "I made it.", "intro": "Years of learning, persistence and late nights. In May, a new chapter begins.",
+      "image": "assets/graduation.webp", "alt": "Cartoon male computer science student drawing flowcharts, database schemas and logic gates on glass, with a cap and diploma", "caption": "Computer Science major · Computer Engineering & Mathematics minors", "color": "#dce8f4",
+      "notes": [
+        {"text": "Graduate in May 2027", "tag": "THE MILESTONE", "style": "serif", "color": "yellow"},
+        {"text": "Computer Science", "tag": "MY MAJOR", "style": "bold", "color": "cream"},
+        {"text": "Computer Engineering + Mathematics", "tag": "MY MINORS", "style": "serif", "color": "sage"},
+        {"text": "Hello, Freedom!", "tag": "RETURN VALUE", "style": "mono", "color": "blue"}
+      ]
+    },
+    {
+      "id": "career", "name": "Financial freedom", "eyebrow": "03 / INDEPENDENCE", "title": "Stand on my own.", "intro": "Build a meaningful career in technology and earn enough to have choices.",
+      "image": "assets/career.svg", "alt": "Illustrated laptop, growing plant, savings jar and sunrise", "caption": "A career that supports a life, not the other way around.", "color": "#e4e9d5",
+      "notes": [
+        {"text": "Financial independence", "tag": "STABILITY", "style": "serif", "color": "sage"},
+        {"text": "A meaningful career in tech", "tag": "PURPOSE", "style": "bold", "color": "cream"},
+        {"text": "Build things I believe in.", "tag": "CREATE", "style": "hand", "color": "yellow"},
+        {"text": "Enough to choose my own path.", "tag": "FREEDOM", "style": "serif", "color": "rose"}
+      ]
+    },
+    {
+      "id": "home", "name": "Two homes", "eyebrow": "04 / THE FREEDOM TO RETURN", "title": "Home, again.", "intro": "I don't need the whole world. Just the chance to fly between my two homes — and see my mother after years apart.",
+      "image": "assets/home.svg", "alt": "Drawing of two homes connected by a dotted flight path, an airplane, and two warm cups of tea", "caption": "Mother's home ↔ Adopted home", "color": "#f0dfd2",
+      "notes": [
+        {"text": "See my mother again.", "tag": "WHAT MATTERS MOST", "style": "serif", "color": "rose"},
+        {"text": "Two homes, one heart.", "tag": "BELONGING", "style": "hand", "color": "cream"},
+        {"text": "The freedom to leave and return.", "tag": "MOBILITY", "style": "serif", "color": "blue"},
+        {"text": "Time together.", "tag": "FAMILY", "style": "bold", "color": "yellow"}
+      ]
+    },
+    {
+      "id": "health", "name": "Health & balance", "eyebrow": "05 / ROOM TO BREATHE", "title": "Live well.", "intro": "Stay healthy, find balance, and experience the life outside work that I have been missing.",
+      "image": "assets/health.svg", "alt": "Hand-drawn bicycle, morning sun, walking path, water bottle and leafy plants", "caption": "Small everyday moments of well-being.", "color": "#dce8d5",
+      "notes": [
+        {"text": "Stay physically and mentally healthy.", "tag": "HEALTH", "style": "serif", "color": "sage"},
+        {"text": "A genuine work–life balance", "tag": "BALANCE", "style": "bold", "color": "cream"},
+        {"text": "A peaceful night's sleep.", "tag": "REST", "style": "hand", "color": "blue"},
+        {"text": "An unhurried weekend.", "tag": "TIME", "style": "serif", "color": "yellow"}
+      ]
+    },
+    {
+      "id": "time", "name": "Time to live", "eyebrow": "06 / A LIFE OF MY OWN", "title": "Time is mine.", "intro": "To make things, enjoy ordinary moments, and be present for the people I love.",
+      "image": "assets/time.svg", "alt": "Illustrated open notebook, analog clock, tea and a small window with sunset", "caption": "The freedom to spend time intentionally.", "color": "#e7e0ed",
+      "notes": [
+        {"text": "Work, but also live.", "tag": "BALANCE", "style": "serif", "color": "rose"},
+        {"text": "Create out of curiosity.", "tag": "PASSION", "style": "hand", "color": "yellow"},
+        {"text": "Be present.", "tag": "CONNECTION", "style": "bold", "color": "sage"},
+        {"text": "Time for myself.", "tag": "CHOICE", "style": "serif", "color": "blue"}
+      ]
+    },
+    {
+      "id": "future", "name": "The next chapter", "eyebrow": "07 / THE BEGINNING", "title": "Finally, freedom.", "intro": "For years, I have been working toward a future. In 2027, I want the freedom to live it.",
+      "image": "assets/freedom.svg", "alt": "Illustrated open window with bright sky and a paper airplane", "caption": "Not a finish line. A beginning.", "color": "#d7e8e8",
+      "notes": [
+        {"text": "Graduate. Grow. Create.", "tag": "MY FUTURE", "style": "bold", "color": "yellow"},
+        {"text": "Earn enough to live freely.", "tag": "INDEPENDENCE", "style": "serif", "color": "sage"},
+        {"text": "Come home again.", "tag": "FAMILY", "style": "hand", "color": "rose"},
+        {"text": "A life of my own.", "tag": "2027", "style": "serif", "color": "cream"}
+      ]
+    }
+  ]
+}

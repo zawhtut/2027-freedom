@@ -1,0 +1,30 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const board = $('board');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const colors = {cream:'#fff6e1',rose:'#edc4b9',yellow:'#f4dfa1',sage:'#c7d9b7',blue:'#c3dce8',lavender:'#ddd0e7'};
+let data, current = 0, playing = !reduced.matches, elapsed = 0, last = 0, duration = 12500, lastLayout = '';
+const random = (a,b) => a + Math.random()*(b-a);
+const shuffle = array => {const a=[...array]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const element = (tag,cls,text) => {const el=document.createElement(tag); if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;};
+function decorate(el,i,art=false){el.style.setProperty('--tilt',`${random(art?-1.3:-2.5,art?1.3:2.5).toFixed(2)}deg`);el.style.setProperty('--dx',`${random(-2,2).toFixed(1)}px`);el.style.setProperty('--dy',`${random(-2,2).toFixed(1)}px`);el.style.setProperty('--delay',`${i*125}ms`);}
+function buildDots(){ $('dots').replaceChildren();data.chapters.forEach((c,i)=>{const b=element('button','dot');b.type='button';b.setAttribute('aria-label',`${i+1}: ${c.name}`);b.title=c.name;b.addEventListener('click',()=>show(i));$('dots').append(b);}); }
+function show(index, announce=true){
+ current=(index+data.chapters.length)%data.chapters.length; elapsed=0; last=0; const c=data.chapters[current];
+ $('chapterLabel').textContent=c.eyebrow; $('title').replaceChildren(element('span','',data.year),element('em','',c.title));$('chapterIntro').textContent=c.intro;$('chapterName').textContent=c.name;$('counter').textContent=`${String(current+1).padStart(2,'0')} / ${String(data.chapters.length).padStart(2,'0')}`;
+ document.querySelectorAll('.dot').forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));
+ board.style.setProperty('--board-color',c.color||'#d7e8e8');
+ let left, notes, signature;const available=c.notes.slice(0,4);
+ do{left=Math.random()<.5;notes=shuffle(available);signature=`${c.id}:${left}:${notes.map(n=>n.text).join('|')}`;}while(signature===lastLayout&&available.length>1);lastLayout=signature;
+ const art=element('article','tile art');art.style.gridColumn=left?'1 / 3':'3 / 5';decorate(art,0,true);
+ const tape=element('span','tape');tape.setAttribute('aria-hidden','true'); const img=element('img');img.src=c.image;img.alt=c.alt;img.decoding='async';const fig=element('figure');fig.append(img,element('figcaption','',c.caption));art.append(tape,fig);
+ const cells=notes.map((n,i)=>{const tile=element('article',`tile note style-${['serif','hand','bold','mono'].includes(n.style)?n.style:'serif'}`);tile.style.gridColumn=String((left?3:1)+i%2);tile.style.gridRow=String(1+Math.floor(i/2));tile.style.setProperty('--tile-color',colors[n.color]||colors.cream);decorate(tile,i+1);const foot=element('div','note-footer');foot.append(element('span','',String(data.year)),element('span','star',['✳','✧','↗','✦'][i]));foot.setAttribute('aria-hidden','true');tile.append(element('span','note-tag',n.tag),element('p','note-text',n.text),foot);return tile;});
+ board.replaceChildren(art,...cells);updateProgress();if(announce)$('announcement').textContent=`Chapter ${current+1} of ${data.chapters.length}: ${c.name}`;
+}
+function updateProgress(){const p=Math.min(100,elapsed/duration*100);$('progressFill').style.width=`${p}%`;$('progress').setAttribute('aria-valuenow',Math.floor(p));}
+function updatePlay(){ $('playText').textContent=playing?'Pause':'Play';$('play').setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');$('playIcon').innerHTML=playing?'<path d="M8 5h3v14H8zm6 0h3v14h-3z"/>':'<path d="M8 5v14l11-7z"/>'; }
+function toggle(){playing=!playing;last=0;updatePlay();}
+function loop(now){if(playing&&!document.hidden){if(last)elapsed+=Math.min(now-last,250);if(elapsed>=duration)show(current+1);updateProgress();last=now;}else last=0;requestAnimationFrame(loop);}
+function valid(d){return d&&typeof d.year==='number'&&Array.isArray(d.chapters)&&d.chapters.length&&d.chapters.every(c=>['id','name','eyebrow','title','intro','image','alt','caption'].every(k=>typeof c[k]==='string')&&Array.isArray(c.notes)&&c.notes.length===4&&c.notes.every(n=>typeof n.text==='string'&&typeof n.tag==='string'));}
+async function init(){try{const response=await fetch('./content.json');if(!response.ok)throw new Error(`HTTP ${response.status}`);data=await response.json();if(!valid(data))throw new Error('Invalid content.json structure');duration=Math.max(4000,Number(data.durationMs)||12500);buildDots();show(0,false);updatePlay();$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);$('play').onclick=toggle;$('shuffle').onclick=()=>show(current);document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,a,input,textarea,select'))return; if(e.key==='ArrowLeft'){e.preventDefault();show(current-1);}else if(e.key==='ArrowRight'){e.preventDefault();show(current+1);}else if(e.code==='Space'){e.preventDefault();toggle();}else if(e.key.toLowerCase()==='r'){show(current);}});reduced.addEventListener('change',e=>{if(e.matches){playing=false;updatePlay();}});document.addEventListener('visibilitychange',()=>{last=0;});$('fullscreen').disabled=!document.fullscreenEnabled;$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$('announcement').textContent='Fullscreen is unavailable in this browser.';}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen');});requestAnimationFrame(loop);}catch(error){console.error(error);const msg=element('div','error');msg.append(element('h2','','The board could not load.'),element('p','','Open this site through GitHub Pages or a local HTTP server. Directly opening index.html may block the content file.'),element('p','',error.message));board.replaceChildren(msg);document.querySelectorAll('.player button').forEach(b=>b.disabled=true);}}
+init();
