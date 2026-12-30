@@ -1,5 +1,1111 @@
-:root{--ink:#263d3e;--paper:#f6f0e3;--muted:#526668;--line:#b9bdb0;--deep:#244d53;--accent:#d47150;--shadow:0 10px 24px #243d3d1a;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);min-height:100vh;background-image:url('assets/grain.svg');}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #b75b36;outline-offset:4px}button:disabled{opacity:.45;cursor:not-allowed}a{color:inherit;text-decoration:none}.shell{max-width:1550px;min-height:100vh;margin:auto;padding:24px clamp(20px,5vw,76px) 16px;display:flex;flex-direction:column;gap:18px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:11px;letter-spacing:.11em;line-height:1.5}.brand small{display:block;font-size:9px;color:var(--muted);font-weight:600;letter-spacing:.15em}.brand-mark{font-size:30px;color:var(--accent);line-height:1}.edition{margin-left:auto;font-size:10px;letter-spacing:.17em;font-weight:700;color:var(--muted)}.edition span{padding:0 5px}.icon-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #a9b6ad;background:transparent;border-radius:50px;min-width:40px;height:40px;padding:0 10px;transition:background .2s,color .2s}.icon-button:hover{background:#e2e4d7}.icon-button svg,.play-button svg{width:19px;height:19px;flex-shrink:0}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:4px 0 8px}.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:800;color:#a45236;margin:0 0 8px}h1{font-family:var(--serif);font-weight:400;letter-spacing:-.075em;font-size:clamp(39px,5.8vw,83px);line-height:.99;margin:0;display:flex;align-items:baseline;gap:.24em;flex-wrap:wrap}h1 span{color:#647e79;font-size:.62em;letter-spacing:-.06em;font-style:normal}h1 em{font-weight:400;font-style:italic} .intro-note{font-family:var(--serif);font-size:clamp(16px,1.65vw,24px);line-height:1.4;max-width:370px;margin:0 0 3px;color:#46615d}.board{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(13px,1.7vw,25px);padding:clamp(16px,2vw,28px);min-height:410px;height:clamp(420px,58vh,660px);background:var(--board-color,#d7e8e8);border:1px solid #506e693b;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 90px #ffffff33;transition:background .6s}.board::before{content:'';position:absolute;inset:0;z-index:-1;background-image:url('assets/grain.svg'),radial-gradient(ellipse at 30% 15%,#ffffff8c,transparent 65%);pointer-events:none}.board::after{content:'';position:absolute;inset:9px;border:1px dashed #617a7747;z-index:-1;pointer-events:none}.loading{grid-column:1/-1;align-self:center;text-align:center;font-family:var(--serif);font-size:25px}.tile{min-width:0;min-height:0;position:relative;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--tilt,0deg));opacity:1;animation:arrive .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--delay,0ms);will-change:transform,opacity}.tile::before{content:'';position:absolute;inset:0;background:var(--tile-color,#fff9e9);filter:drop-shadow(1px 4px 3px #253c3b35);z-index:-1}.note{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,1.7vw,23px);color:#263d3e}.note::before{clip-path:polygon(0 2%,12% 0,27% 1.5%,40% 0,55% 1%,72% 0,87% 1%,100% 0,99% 23%,100% 47%,99% 66%,100% 88%,98% 100%,76% 99%,63% 100%,45% 98%,30% 100%,16% 99%,0 100%,1% 82%,0 64%,1% 41%,0 20%);background-image:url('assets/grain.svg')}.note:after{content:'';position:absolute;width:38%;height:14px;background:#f9edbdba;top:-7px;left:31%;transform:rotate(-4deg);box-shadow:0 1px 2px #40514b17;pointer-events:none}.note-tag{font-size:9px;letter-spacing:.13em;font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:#344c4c}.note-text{font-family:var(--serif);font-size:clamp(19px,2.65vw,39px);font-weight:500;letter-spacing:-.045em;line-height:1.08;margin:8px 0;overflow-wrap:anywhere;text-wrap:balance}.note.style-bold .note-text{font-family:var(--sans);font-size:clamp(18px,2.2vw,32px);font-weight:850;letter-spacing:-.065em}.note.style-hand .note-text{font-style:italic}.note.style-mono .note-text{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(16px,2.15vw,30px);letter-spacing:-.065em}.note-footer{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;opacity:.7}.note-footer .star{font-size:18px;line-height:1}.art{grid-row:1/3;display:flex;flex-direction:column;background:#fff9ed;padding:10px 10px 0;box-shadow:var(--shadow);border:1px solid #e9e1ce}.art::before{display:none}.art img{display:block;width:100%;height:100%;min-height:0;flex:1;object-fit:contain;background:#e1e9e5}.art figcaption{font-family:var(--serif);font-style:italic;text-align:center;font-size:clamp(12px,1.25vw,17px);line-height:1.25;padding:10px 4px;flex-shrink:0}.art .tape{position:absolute;top:-8px;left:38%;width:24%;height:22px;background:#e8ce8daf;transform:rotate(-3deg);z-index:2;pointer-events:none}.art figure{display:contents}.art img{overflow:hidden}.art-number{position:absolute;right:18px;top:18px;font-size:9px;letter-spacing:.08em;background:#fff7e6df;border-radius:2px;padding:6px 8px;font-weight:750}.player{display:flex;align-items:center;justify-content:space-between;gap:14px}.player-info{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:650;min-width:145px}.counter{font-variant-numeric:tabular-nums;color:#a45236;font-size:11px;letter-spacing:.04em}.transport{display:flex;gap:7px;align-items:center}.play-button{border:1px solid var(--deep);background:var(--deep);color:#fffdf5;border-radius:50px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 16px;height:40px;min-width:102px;font-size:12px;font-weight:700}.play-button:hover{background:#376568}.shuffle{font-size:12px;font-weight:650;padding:0 12px}.dots{display:flex;align-items:center;gap:7px}.dot{width:22px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center}.dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#b5c1b4;transition:all .2s}.dot[aria-current=true]::after{width:19px;border-radius:8px;background:var(--deep)}.dot:hover::after{background:#a45236}.progress{height:3px;border-radius:3px;background:#d6d9cd;overflow:hidden}.progress>div{height:100%;width:0;background:var(--accent);transition:width .09s linear}footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;line-height:1.5}footer .key-hint{opacity:.75;margin-left:8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.noscript{padding:20px;text-align:center}.error{grid-column:1/-1;align-self:center;text-align:center;padding:24px}.error a{text-decoration:underline}@keyframes arrive{from{opacity:0;transform:translate(var(--dx,0),calc(var(--dy,0) + 14px)) rotate(calc(var(--tilt,0deg) - 2deg)) scale(.97)}to{opacity:1;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--tilt,0deg)) scale(1)}}
-@media(max-width:900px){.shell{padding:20px 24px 14px;gap:15px}.board{height:clamp(390px,54vh,550px);gap:12px;padding:17px}.note{padding:12px}.note-text{font-size:clamp(17px,2.7vw,29px)}.note.style-bold .note-text{font-size:clamp(16px,2.4vw,26px)}.note.style-mono .note-text{font-size:clamp(15px,2.2vw,24px)}.player-info{min-width:0}.dots{gap:2px}.dot{width:20px}.intro-note{max-width:290px}}
-@media(max-width:620px){.shell{padding:14px 13px 18px;gap:12px}.masthead{padding-bottom:10px}.brand{font-size:10px}.brand small{font-size:8px}.edition{font-size:8px;letter-spacing:.07em}.intro{display:block;padding:3px 3px 6px}.eyebrow{font-size:9px}.intro-note{max-width:none;margin:9px 0 0;font-size:17px}h1{font-size:clamp(37px,9vw,55px)}.board{height:auto;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(136px,auto));gap:14px;padding:16px}.art{grid-column:1/-1!important;grid-row:1!important;aspect-ratio:1.35;padding:7px 7px 0;max-height:390px}.note{grid-row:auto!important;grid-column:auto!important;min-height:142px;padding:12px}.note-text{font-size:clamp(19px,5.7vw,28px)}.note.style-bold .note-text{font-size:clamp(17px,4.9vw,25px)}.note.style-mono .note-text{font-size:clamp(16px,4.8vw,24px)}.player{flex-wrap:wrap;gap:8px}.player-info{flex:1;font-size:11px}.transport{gap:5px}.icon-button{min-width:34px;height:35px;padding:0 8px}.play-button{height:35px;min-width:80px;padding:0 10px}.shuffle span{display:none}.dots{width:100%;justify-content:center;gap:8px}.dot{height:22px}.key-hint{display:none}footer{font-size:9px}.board .art{order:-1}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tile{will-change:auto}}
+
+/* ============================================================
+   2027 — Freedom
+   Stylesheet
+
+   01. Design Tokens
+   02. Global Styles
+   03. Page Layout
+   04. Header and Branding
+   05. Chapter Introduction
+   06. Vision Board
+   07. Shared Tile Styles
+   08. Text Notes
+   09. Artwork
+   10. Slideshow Controls
+   11. Progress Indicator
+   12. Footer
+   13. Accessibility and Error States
+   14. Animations
+   15. Responsive Design
+   16. Reduced Motion
+   ============================================================ */
+
+
+/* ============================================================
+   01. DESIGN TOKENS
+   ============================================================ */
+
+:root {
+    /* Color palette */
+    --ink: #263d3e;
+    --paper: #f6f0e3;
+    --muted: #526668;
+    --line: #b9bdb0;
+    --deep: #244d53;
+    --accent: #d47150;
+
+    /* Shadows */
+    --shadow: 0 10px 24px #243d3d1a;
+
+    /* Typography */
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont,
+            'Segoe UI', sans-serif;
+}
+
+
+/* ============================================================
+   02. GLOBAL STYLES
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    color: var(--ink);
+    background: var(--paper);
+    background-image: url('assets/grain.svg');
+
+    font-family: var(--sans);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #b75b36;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   03. PAGE LAYOUT
+   ============================================================ */
+
+.shell {
+    max-width: 1550px;
+    min-height: 100vh;
+
+    margin: auto;
+    padding: 24px clamp(20px, 5vw, 76px) 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ============================================================
+   04. HEADER AND BRANDING
+   ============================================================ */
+
+.masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    line-height: 1.5;
+}
+
+.brand small {
+    display: block;
+
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+}
+
+.brand-mark {
+    color: var(--accent);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.edition {
+    margin-left: auto;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+}
+
+.edition span {
+    padding: 0 5px;
+}
+
+
+/* ============================================================
+   05. CHAPTER INTRODUCTION
+   ============================================================ */
+
+.intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+
+    padding: 4px 0 8px;
+}
+
+/* Small chapter label above the main heading. */
+.eyebrow {
+    margin: 0 0 8px;
+
+    color: #a45236;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+/* Main chapter heading. */
+h1 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.24em;
+
+    margin: 0;
+
+    font-family: var(--serif);
+    font-size: clamp(39px, 5.8vw, 83px);
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    line-height: 0.99;
+}
+
+/* Year displayed before the chapter title. */
+h1 span {
+    color: #647e79;
+    font-size: 0.62em;
+    font-style: normal;
+    letter-spacing: -0.06em;
+}
+
+/* Chapter title. */
+h1 em {
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Supporting paragraph beside the heading. */
+.intro-note {
+    max-width: 370px;
+    margin: 0 0 3px;
+
+    color: #46615d;
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.65vw, 24px);
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   06. VISION BOARD
+   ============================================================ */
+
+/*
+ * Desktop layout:
+ * Four columns and two rows.
+ *
+ * Artwork occupies two columns and both rows.
+ * The four text notes occupy the remaining cells.
+ * JavaScript determines the arrangement.
+ */
+
+.board {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(13px, 1.7vw, 25px);
+    padding: clamp(16px, 2vw, 28px);
+
+    min-height: 410px;
+    height: clamp(420px, 58vh, 660px);
+
+    background: var(--board-color, #d7e8e8);
+    border: 1px solid #506e693b;
+    border-radius: 5px;
+
+    overflow: hidden;
+    box-shadow: inset 0 0 90px #ffffff33;
+
+    transition: background 0.6s;
+}
+
+/* Paper texture and soft background lighting. */
+.board::before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        url('assets/grain.svg'),
+        radial-gradient(
+            ellipse at 30% 15%,
+            #ffffff8c,
+            transparent 65%
+        );
+
+    pointer-events: none;
+}
+
+/* Decorative dashed border inside the board. */
+.board::after {
+    content: '';
+
+    position: absolute;
+    inset: 9px;
+    z-index: -1;
+
+    border: 1px dashed #617a7747;
+    pointer-events: none;
+}
+
+.loading {
+    grid-column: 1 / -1;
+    align-self: center;
+
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 25px;
+}
+
+
+/* ============================================================
+   07. SHARED TILE STYLES
+   ============================================================ */
+
+/*
+ * Custom properties supplied by JavaScript:
+ *
+ * --dx:    Horizontal offset
+ * --dy:    Vertical offset
+ * --tilt:  Rotation angle
+ * --delay: Entrance animation delay
+ */
+
+.tile {
+    position: relative;
+
+    min-width: 0;
+    min-height: 0;
+
+    transform:
+        translate(var(--dx, 0), var(--dy, 0))
+        rotate(var(--tilt, 0deg));
+
+    opacity: 1;
+
+    animation: arrive 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+
+    will-change: transform, opacity;
+}
+
+/* Shared paper background and shadow. */
+.tile::before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: var(--tile-color, #fff9e9);
+    filter: drop-shadow(1px 4px 3px #253c3b35);
+}
+
+
+/* ============================================================
+   08. TEXT NOTES
+   ============================================================ */
+
+.note {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: clamp(12px, 1.7vw, 23px);
+
+    color: #263d3e;
+}
+
+/* Irregular edges simulate torn pieces of paper. */
+.note::before {
+    clip-path: polygon(
+        0 2%,
+        12% 0,
+        27% 1.5%,
+        40% 0,
+        55% 1%,
+        72% 0,
+        87% 1%,
+        100% 0,
+        99% 23%,
+        100% 47%,
+        99% 66%,
+        100% 88%,
+        98% 100%,
+        76% 99%,
+        63% 100%,
+        45% 98%,
+        30% 100%,
+        16% 99%,
+        0 100%,
+        1% 82%,
+        0 64%,
+        1% 41%,
+        0 20%
+    );
+
+    background-image: url('assets/grain.svg');
+}
+
+/* Decorative masking tape above each note. */
+.note::after {
+    content: '';
+
+    position: absolute;
+    top: -7px;
+    left: 31%;
+
+    width: 38%;
+    height: 14px;
+
+    background: #f9edbdba;
+    transform: rotate(-4deg);
+    box-shadow: 0 1px 2px #40514b17;
+
+    pointer-events: none;
+}
+
+/* Small category label. */
+.note-tag {
+    color: #344c4c;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+/* Default note typography. */
+.note-text {
+    margin: 8px 0;
+
+    font-family: var(--serif);
+    font-size: clamp(19px, 2.65vw, 39px);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+
+/* ---------- Typography Variants ---------- */
+
+.note.style-bold .note-text {
+    font-family: var(--sans);
+    font-size: clamp(18px, 2.2vw, 32px);
+    font-weight: 850;
+    letter-spacing: -0.065em;
+}
+
+.note.style-hand .note-text {
+    font-style: italic;
+}
+
+.note.style-mono .note-text {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: clamp(16px, 2.15vw, 30px);
+    letter-spacing: -0.065em;
+}
+
+
+/* ---------- Note Footer ---------- */
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+.note-footer .star {
+    font-size: 18px;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   09. ARTWORK
+   ============================================================ */
+
+/* Artwork occupies both rows of the desktop grid. */
+.art {
+    grid-row: 1 / 3;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 10px 10px 0;
+
+    background: #fff9ed;
+    border: 1px solid #e9e1ce;
+    box-shadow: var(--shadow);
+}
+
+/* Artwork uses its own background instead of the tile paper. */
+.art::before {
+    display: none;
+}
+
+.art figure {
+    display: contents;
+}
+
+.art img {
+    display: block;
+    flex: 1;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    object-fit: contain;
+    background: #e1e9e5;
+
+    overflow: hidden;
+}
+
+.art figcaption {
+    flex-shrink: 0;
+    padding: 10px 4px;
+
+    font-family: var(--serif);
+    font-size: clamp(12px, 1.25vw, 17px);
+    font-style: italic;
+    line-height: 1.25;
+    text-align: center;
+}
+
+/* Decorative masking tape above the artwork. */
+.art .tape {
+    position: absolute;
+    top: -8px;
+    left: 38%;
+    z-index: 2;
+
+    width: 24%;
+    height: 22px;
+
+    background: #e8ce8daf;
+    transform: rotate(-3deg);
+
+    pointer-events: none;
+}
+
+.art-number {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    padding: 6px 8px;
+
+    background: #fff7e6df;
+    border-radius: 2px;
+
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+}
+
+
+/* ============================================================
+   10. SLIDESHOW CONTROLS
+   ============================================================ */
+
+.player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+
+/* ---------- Current Chapter Information ---------- */
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 145px;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.counter {
+    color: #a45236;
+
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+
+/* ---------- Navigation Buttons ---------- */
+
+.transport {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+
+    background: transparent;
+    border: 1px solid #a9b6ad;
+    border-radius: 50px;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.icon-button:hover {
+    background: #e2e4d7;
+}
+
+.icon-button svg,
+.play-button svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+
+/* ---------- Play and Pause Button ---------- */
+
+.play-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-width: 102px;
+    height: 40px;
+    padding: 0 16px;
+
+    color: #fffdf5;
+    background: var(--deep);
+    border: 1px solid var(--deep);
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.play-button:hover {
+    background: #376568;
+}
+
+
+/* ---------- Shuffle Button ---------- */
+
+.shuffle {
+    padding: 0 12px;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+
+/* ---------- Chapter Indicators ---------- */
+
+.dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dot {
+    display: grid;
+    place-items: center;
+
+    width: 22px;
+    height: 28px;
+    padding: 0;
+
+    background: transparent;
+    border: 0;
+}
+
+.dot::after {
+    content: '';
+
+    width: 8px;
+    height: 8px;
+
+    background: #b5c1b4;
+    border-radius: 50%;
+
+    transition: all 0.2s;
+}
+
+/* Highlight the currently active chapter. */
+.dot[aria-current="true"]::after {
+    width: 19px;
+
+    background: var(--deep);
+    border-radius: 8px;
+}
+
+.dot:hover::after {
+    background: #a45236;
+}
+
+
+/* ============================================================
+   11. PROGRESS INDICATOR
+   ============================================================ */
+
+.progress {
+    height: 3px;
+
+    background: #d6d9cd;
+    border-radius: 3px;
+
+    overflow: hidden;
+}
+
+/* JavaScript updates the width according to elapsed time. */
+.progress > div {
+    width: 0;
+    height: 100%;
+
+    background: var(--accent);
+
+    transition: width 0.09s linear;
+}
+
+
+/* ============================================================
+   12. FOOTER
+   ============================================================ */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+footer .key-hint {
+    margin-left: 8px;
+    opacity: 0.75;
+}
+
+
+/* ============================================================
+   13. ACCESSIBILITY AND ERROR STATES
+   ============================================================ */
+
+/* Visually hidden content available to screen readers. */
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Displayed when JavaScript is disabled. */
+.noscript {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Displayed when the vision board fails to load. */
+.error {
+    grid-column: 1 / -1;
+    align-self: center;
+
+    padding: 24px;
+    text-align: center;
+}
+
+.error a {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   14. ANIMATIONS
+   ============================================================ */
+
+/*
+ * Original paper-arrival animation.
+ *
+ * Each tile fades in while moving upward, rotating slightly,
+ * and scaling to its final position.
+ *
+ * Pixel dissolve and smooth fade transitions are controlled
+ * separately by JavaScript.
+ */
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+
+        transform:
+            translate(
+                var(--dx, 0),
+                calc(var(--dy, 0) + 14px)
+            )
+            rotate(calc(var(--tilt, 0deg) - 2deg))
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(var(--dx, 0), var(--dy, 0))
+            rotate(var(--tilt, 0deg))
+            scale(1);
+    }
+}
+
+
+/* ============================================================
+   15. RESPONSIVE DESIGN
+   ============================================================ */
+
+
+/* ---------- Desktop Layout Consistency ---------- */
+
+/*
+ * Reserve vertical space for chapter introductions.
+ * Prevent the vision board from shrinking in the flex layout.
+ */
+
+@media (min-width: 621px) {
+    .intro {
+        height: 145px;
+        flex-shrink: 0;
+    }
+
+    .board {
+        flex-shrink: 0;
+    }
+
+    .player {
+        flex-shrink: 0;
+    }
+}
+
+
+/* ---------- Tablet and Smaller Desktop Screens ---------- */
+
+@media (max-width: 900px) {
+
+    .shell {
+        padding: 20px 24px 14px;
+        gap: 15px;
+    }
+
+    .board {
+        height: clamp(390px, 54vh, 550px);
+        gap: 12px;
+        padding: 17px;
+    }
+
+    .note {
+        padding: 12px;
+    }
+
+    .note-text {
+        font-size: clamp(17px, 2.7vw, 29px);
+    }
+
+    .note.style-bold .note-text {
+        font-size: clamp(16px, 2.4vw, 26px);
+    }
+
+    .note.style-mono .note-text {
+        font-size: clamp(15px, 2.2vw, 24px);
+    }
+
+    .player-info {
+        min-width: 0;
+    }
+
+    .dots {
+        gap: 2px;
+    }
+
+    .dot {
+        width: 20px;
+    }
+
+    .intro-note {
+        max-width: 290px;
+    }
+}
+
+
+/* ---------- Mobile Screens ---------- */
+
+@media (max-width: 620px) {
+
+    /* Page layout */
+
+    .shell {
+        padding: 14px 13px 18px;
+        gap: 12px;
+    }
+
+
+    /* Header and branding */
+
+    .masthead {
+        padding-bottom: 10px;
+    }
+
+    .brand {
+        font-size: 10px;
+    }
+
+    .brand small {
+        font-size: 8px;
+    }
+
+    .edition {
+        font-size: 8px;
+        letter-spacing: 0.07em;
+    }
+
+
+    /* Chapter introduction */
+
+    .intro {
+        display: block;
+        padding: 3px 3px 6px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+    }
+
+    .intro-note {
+        max-width: none;
+        margin: 9px 0 0;
+
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: clamp(37px, 9vw, 55px);
+    }
+
+
+    /*
+     * Mobile board layout:
+     * Artwork occupies the first full-width row.
+     * Four notes appear below in a two-column grid.
+     */
+
+    .board {
+        height: auto;
+        min-height: 0;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto repeat(2, minmax(136px, auto));
+
+        gap: 14px;
+        padding: 16px;
+    }
+
+
+    /* Artwork */
+
+    .art {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+
+        aspect-ratio: 1.35;
+        max-height: 390px;
+
+        padding: 7px 7px 0;
+    }
+
+    .board .art {
+        order: -1;
+    }
+
+
+    /* Text notes */
+
+    .note {
+        grid-row: auto !important;
+        grid-column: auto !important;
+
+        min-height: 142px;
+        padding: 12px;
+    }
+
+    .note-text {
+        font-size: clamp(19px, 5.7vw, 28px);
+    }
+
+    .note.style-bold .note-text {
+        font-size: clamp(17px, 4.9vw, 25px);
+    }
+
+    .note.style-mono .note-text {
+        font-size: clamp(16px, 4.8vw, 24px);
+    }
+
+
+    /* Slideshow controls */
+
+    .player {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .player-info {
+        flex: 1;
+        font-size: 11px;
+    }
+
+    .transport {
+        gap: 5px;
+    }
+
+    .icon-button {
+        min-width: 34px;
+        height: 35px;
+        padding: 0 8px;
+    }
+
+    .play-button {
+        min-width: 80px;
+        height: 35px;
+        padding: 0 10px;
+    }
+
+    /* Show only the shuffle icon on smaller screens. */
+    .shuffle span {
+        display: none;
+    }
+
+
+    /* Chapter indicators */
+
+    .dots {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .dot {
+        height: 22px;
+    }
+
+
+    /* Footer */
+
+    .key-hint {
+        display: none;
+    }
+
+    footer {
+        font-size: 9px;
+    }
+}
+
+
+/* ============================================================
+   16. REDUCED MOTION
+   ============================================================ */
+
+/*
+ * Respect the visitor's operating-system accessibility setting.
+ * JavaScript also checks this preference before running
+ * slideshow transitions.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .tile {
+        will-change: auto;
+    }
+}

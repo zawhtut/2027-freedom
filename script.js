@@ -17,7 +17,7 @@ const colors = {
     lavender: '#ddd0e7'
 };
 
-const DEFAULT_DURATION = 12500;
+const DEFAULT_DURATION = 7500;
 const MIN_DURATION = 4000;
 const NOTE_STYLES = ['serif', 'hand', 'bold', 'mono'];
 const NOTE_SYMBOLS = ['✳', '✧', '↗', '✦'];
@@ -33,7 +33,7 @@ const TRANSITIONS = [
 const FADE_DURATION = 300;
 const PIXEL_DURATION = 120;
 const PIXEL_MAX_DELAY = 220;
-const PIXEL_SIZE = 36;
+const PIXEL_SIZE = 18;
 const PIXEL_COLORS = [
     '#f5efe1', '#f5efe1', '#f5efe1',
     '#d7e8e8', '#c3dce8', '#e8dfce'
@@ -372,6 +372,8 @@ async function show(index, announce = true) {
 
     const transition = pickTransition();
 
+    console.log(`Transition: ${transition}, Duration: ${duration} ms`);
+
     if (transition === 'arrive') {
         // Preserve the original staggered CSS paper arrival animation.
         renderChapter(index, announce);
@@ -426,7 +428,8 @@ function loop(now) {
     if (playing && !document.hidden && !transitioning) {
         if (last) {
             // Limit the elapsed delta after a slow frame or suspended tab.
-            elapsed += Math.min(now - last, 250);
+            //elapsed += Math.min(now - last, 250);
+            elapsed += now - last;
         }
 
         if (elapsed >= duration) {
@@ -571,7 +574,9 @@ function showLoadError(error) {
 
 async function init() {
     try {
-        const response = await fetch('./content.json');
+        const response = await fetch('./content.json', {
+            cache: 'no-store'
+        });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         data = await response.json();
