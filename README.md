@@ -1,30 +1,49 @@
 # 2027 — Freedom
 
-A living vision board about graduating in May 2027, financial independence, two homes, family, health and a life beyond deadlines. Created with OpenAI ChatGPT for the Handshake AI Skills Studio 2027 Vision Board Challenge.
+A living, generative vision board that brings my personal aspirations for 2027 to life through animated illustrations, meaningful expressions, and randomized visual compositions.
 
-## Publish with GitHub Pages
+**Live website:** [zawhtut.github.io/2027-freedom](https://zawhtut.github.io/2027-freedom/)
 
-1. Create a repository (for example, `2027-freedom`).
-2. Extract the ZIP and commit its contents at the root of your repo. `index.html` must be at the publishing root.
-3. Go to **Settings → Pages**. Under Build and deployment select **Deploy from a branch**, choose `main` and `/ (root)`, then Save.
-4. Open the published URL shown in Settings → Pages, typically `https://YOUR-USERNAME.github.io/2027-freedom/`. Test in a private browser window before submitting.
+## About the Project
 
-## Customize
+As a senior Computer Science student with minors in Computer Engineering and Mathematics, I look forward to graduating in May 2027 and beginning a new chapter of my life.
 
-- `content.json`: All chapters, titles, messages, art paths, alternative text, notes and note colors. Keep exactly four notes per chapter; you can add or remove chapters. `durationMs` sets the autoplay interval (minimum 4000 ms).
-- `style.css`: Colors, layout, typography and responsive design.
-- `script.js`: Slideshow, random placement, shuffle, accessibility and playback.
-- `assets/`: Original SVG drawings and AI-generated graduation illustration. All graphics are drawings, not photographs. The male character is fictional, not a verified portrait.
+My vision for 2027 revolves around one word: **Freedom**.
 
-## Local preview
+Freedom to achieve financial independence, pursue a meaningful career, maintain my health, experience work-life balance, and spend time with the people who matter most. Above all, I hope to reunite with my mother after years apart and have the opportunity to travel between the two places I call home.
 
-From the repository folder, run `python3 -m http.server 8000`, then open `http://localhost:8000`. Opening the HTML with `file://` may block fetching the JSON. No dependencies, API keys or build process are required.
+This project expresses those aspirations through an evolving digital vision board rather than a traditional static collage.
 
-## Controls and randomization
+## Features
 
-- Play/pause, next/previous, chapter dots, Shuffle, fullscreen when supported.
-- Keyboard shortcuts: Left/Right arrows, Space, R (when focus is not on a control).
-- The image spans two columns on desktop, randomly assigned left or right. The four notes are shuffled across distinct slots, with small random offsets and rotations. This produces a fresh layout without unconstrained text overlap. On narrow screens the image stays above a shuffled two-column note grid.
-- Autoplay starts by default, pauses when the page is hidden, and starts paused if the visitor prefers reduced motion.
+- **Animated storytelling** — Seven chapters exploring graduation, career, financial independence, family, health, personal time, and freedom.
+- **Generative layouts** — Randomized positioning, rotation, and arrangement create a fresh visual composition with each visit.
+- **Data-driven content** — Chapter content and presentation settings are maintained separately in a JSON file.
+- **Original illustrations** — A combination of AI-generated artwork and custom SVG graphics.
+- **Automatic playback** — Continuous slideshow with manual navigation, pause, shuffle, and fullscreen controls.
+- **Responsive and accessible design** — Adaptive layouts, keyboard navigation, and reduced-motion support.
 
-This static site loads the JSON over HTTP(S). It uses OpenAI-generated art and code, not a runtime API. No personal data is collected by the site code. Edit optional aspirations to match your exact personal story.
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Semantic website structure |
+| CSS3 | Responsive layouts, styling, and animations |
+| Vanilla JavaScript | Slideshow engine, dynamic rendering, and randomized layouts |
+| JSON | Structured content and presentation configuration |
+| SVG & WebP | Illustrations and visual assets |
+| OpenAI ChatGPT | Ideation, software development, and artwork generation |
+| Git & GitHub | Version control and source code management |
+| GitHub Pages | Static website hosting |
+
+The website is built without external frameworks, runtime API dependencies, or a backend, keeping it lightweight, portable, and easy to maintain.
+
+## The Challenge
+
+This project was created for the **Handshake AI Skills Studio × OpenAI 2027 Vision Board Challenge**, exploring how generative AI can transform personal aspirations into an interactive digital experience.
+
+It combines my background in Computer Science with creative storytelling, generative design, and AI-assisted development.
+
+---
+
+*2027 is not about having everything. It is about having the freedom to live, to choose, and to come home again.*
